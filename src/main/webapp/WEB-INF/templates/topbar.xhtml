@@ -1,0 +1,44 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <div style="background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+                padding: 0.5rem 1rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <!-- Logo con ruta CORRECTA -->
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <!--
+                    IMPORTANTE: Usa library="images" para recursos en /resources/images/
+                    El archivo debe estar en: src/main/webapp/resources/images/logo.png
+                -->
+                <h:graphicImage library="images" name="logo.jpg"
+                                style="height: 50px; width: 50px; border-radius: 5px;"
+                                alt="SparkStudio Logo"/>
+
+                <div style="display: flex; flex-direction: column;">
+                    <h1 style="color: white; margin: 0; font-size: 1.8rem; font-weight: bold;">
+                        SparkStudio
+                    </h1>
+                    <span style="color: #ecf0f1; font-size: 0.9rem;">
+                        Simulador de Circuitos Electrónicos
+                    </span>
+                </div>
+            </div>
+
+            <div>
+                <p:commandButton value="Nuevo Circuito"
+                                 icon="pi pi-refresh"
+                                 action="#{circuitoBean.init()}"
+                                 styleClass="p-button-outlined p-button-light" />
+
+                <p:commandButton value="Ayuda"
+                                 icon="pi pi-question-circle"
+                                 styleClass="p-button-text p-button-light"
+                                 onclick="PF('helpDialog').show()" />
+            </div>
+        </div>
+    </div>
+
+</ui:composition>
